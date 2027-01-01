@@ -1,0 +1,25 @@
+name: ironpulse-enhanced
+
+# IronPulse uses its own database container, host port, and volume.
+services:
+  db:
+    image: mariadb:lts
+    container_name: ironpulse-gym-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ironpulse_dev_password
+      TZ: Asia/Beirut
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    ports:
+      - "3310:3306"
+    volumes:
+      - ironpulse_gym_db_data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  ironpulse_gym_db_data:

@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+pymysql
+pyjwt
+python-dotenv
+qrcode
